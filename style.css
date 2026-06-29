@@ -1,0 +1,164 @@
+*{
+  box-sizing: border-box;
+}
+
+body{
+  background: linear-gradient(180deg, #B2DFDB 0%, #E6F9F9 100%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.8'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0.2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='300' cy='180' r='100' fill='%23ffffff' fill-opacity='0.6'/%3E%3Cpath d='M190 320c0-62 70-112 110-112s110 50 110 112v100H190V320z' fill='%23ffffff' fill-opacity='0.45'/%3E%3Cpath d='M150 350c0-40 50-70 100-70h100c50 0 100 30 100 70v130H150V350z' fill='%23ffffff' fill-opacity='0.25'/%3E%3Cpath d='M210 120h180v45H210z' fill='%23008080'/%3E%3Cpath d='M240 100h120v35H240z' fill='%23ffffff'/%3E%3Cpath d='M290 108h20v20h-20z' fill='%23008080'/%3E%3Cpath d='M230 430c25 18 45 25 70 25s45-7 70-25v35H230v-35z' fill='%23ffffff' fill-opacity='0.35'/%3E%3C/svg%3E") no-repeat center top / 30% auto;
+  color:#485e74;
+  line-height:1.6;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding:1em;
+}
+
+.container{
+  max-width:1170px;
+  margin-left:auto;
+  margin-right:auto;
+  padding:1em;
+}
+
+ul{
+  list-style: none;
+  padding:0;
+}
+
+.brand{
+  text-align: center;
+  color: #008080;
+  font-size: 2.5em;
+}
+
+.brand span{
+  color:#fff;
+}
+
+.wrapper{
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 20px 0 rgba(72,94,116,0.7);
+  background: rgba(255,255,255,0.8);
+}
+
+.wrapper::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Ccircle cx='300' cy='300' r='260' fill='%23008080' fill-opacity='0.08'/%3E%3Cpath d='M220 350c0-40 50-70 100-70s100 30 100 70v80H220v-80z' fill='%23008080' fill-opacity='0.15'/%3E%3Cpath d='M180 280c0-40 50-70 100-70h100c50 0 100 30 100 70v120H180V280z' fill='%23ffffff' fill-opacity='0.5'/%3E%3Cpath d='M240 180h120v25H240z' fill='%23008080'/%3E%3Cpath d='M260 160h80v20h-80z' fill='%23ffffff'/%3E%3Cpath d='M300 165h20v15h-20z' fill='%23008080'/%3E%3Cpath d='M230 430c25 18 45 25 70 25s45-7 70-25v35H230v-35z' fill='%23ffffff' fill-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E") no-repeat left center / 32% auto;
+  opacity: 0.25;
+  z-index: -1;
+}
+
+.wrapper > *{
+  padding: 1em;
+}
+
+.company-info{
+  background:#008080;
+  color:#ffffff;
+}
+
+.about{
+  background:#008080;
+  color:#ffffff;
+  padding: 1.25em;
+}
+
+.about h3{
+  margin-top:0;
+}
+
+.company-info h3, .company-info ul{
+  text-align: center;
+  margin:0 0 1rem 0;
+}
+
+.contact{
+  background: rgba(0,128,128,0.08);
+  color: #008080;
+}
+
+/* FORM STYLES */
+.contact form{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap:20px;
+}
+
+.contact form label{
+  display:block;
+}
+
+.contact form p{
+  margin:0;
+}
+
+.contact form .full{
+  grid-column: 1 / 3;
+}
+
+.contact form button, .contact form input, .contact form textarea{
+  width:100%;
+  padding:1em;
+  border:1px solid #c9e6ff;
+}
+
+.contact form button{
+  background:#008080;
+  color:#ffffff;
+  border:0;
+  text-transform: uppercase;
+  transition: background-color 200ms ease-out, transform 150ms ease;
+}
+
+.contact form button:hover,.contact form button:focus{
+  background:#006666;
+  color:#fff;
+  outline:0;
+  transform: translateY(-1px);
+}
+
+.alert{
+  text-align: center;
+  padding:10px;
+  background:#79c879;
+  color:#fff;
+  margin-bottom:10px;
+  display:none;
+}
+
+/* LARGE SCREENS */
+@media(min-width:900px){
+  .wrapper{
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    grid-gap: 1em;
+  }
+
+  .wrapper > *{
+    padding:2em;
+  }
+
+  .company-info h3,
+  .company-info ul,
+  .about{
+    text-align: left;
+  }
+}
+
+@media(min-width:700px) and (max-width:899px){
+  .wrapper{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 1em;
+  }
+
+  .wrapper > *{
+    padding:1.5em;
+  }
+
+  .company-info h3,
+  .company-info ul,
+  .brand{
+    text-align: left;
+  }
+}
